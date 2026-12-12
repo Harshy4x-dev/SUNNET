@@ -1,62 +1,60 @@
 import { ID, Query } from "appwrite";
 import {
-  databases,
+  tablesDB,
   APPWRITE_DATABASE_ID
 } from "./appwrite";
 
 export async function createDocument(
-  collectionId: string,
-  data: Record<string, unknown>
+  tableId: string,
+  data: Record<string, any>
 ) {
-  return await databases.createDocument(
-    APPWRITE_DATABASE_ID,
-    collectionId,
-    ID.unique(),
+  return await tablesDB.createRow({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId,
+    rowId: ID.unique(),
     data
-  );
+  });
 }
 
-export async function getDocuments(
-  collectionId: string
-) {
-  return await databases.listDocuments(
-    APPWRITE_DATABASE_ID,
-    collectionId,
-    [Query.orderDesc("$createdAt")]
-  );
+export async function getDocuments(tableId: string) {
+  return await tablesDB.listRows({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId,
+    queries: [Query.orderDesc("$createdAt")]
+  });
 }
 
 export async function getDocument(
-  collectionId: string,
-  documentId: string
+  tableId: string,
+  rowId: string
 ) {
-  return await databases.getDocument(
-    APPWRITE_DATABASE_ID,
-    collectionId,
-    documentId
-  );
+  return await tablesDB.getRow({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId,
+    rowId
+  });
 }
 
 export async function updateDocument(
-  collectionId: string,
-  documentId: string,
-  data: Record<string, unknown>
+  tableId: string,
+  rowId: string,
+  data: Record<string, any>
 ) {
-  return await databases.updateDocument(
-    APPWRITE_DATABASE_ID,
-    collectionId,
-    documentId,
+  return await tablesDB.updateRow({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId,
+    rowId,
     data
-  );
+  });
 }
 
 export async function deleteDocument(
-  collectionId: string,
-  documentId: string
+  tableId: string,
+  rowId: string
 ) {
-  return await databases.deleteDocument(
-    APPWRITE_DATABASE_ID,
-    collectionId,
-    documentId
-  );
+  return await tablesDB.deleteRow({
+    databaseId: APPWRITE_DATABASE_ID,
+    tableId,
+    rowId
+  });
 }
