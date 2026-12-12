@@ -13,7 +13,6 @@ import {
   Megaphone,
   Package,
   ChevronRight,
-  Heart,
   Sparkles
 } from "lucide-react";
 
