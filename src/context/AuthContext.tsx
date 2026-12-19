@@ -6,61 +6,48 @@ import {
   useState,
   type ReactNode
 } from "react";
-import { Models } from "appwrite";
-
+import { onAuthStateChanged, type User } from "firebase/auth";
+import { auth } from "../lib/firebase";
 import {
   registerUser,
   loginUser,
-  logoutUser,
-  getCurrentUser
+  logoutUser
 } from "../lib/auth";
 
 interface AuthContextType {
-  user: Models.User<Models.Preferences> | null;
+  user: User | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
-  register: (
-    name: string,
-    email: string,
-    password: string
-  ) => Promise<void>;
+  register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
 }
 
-const AuthContext = createContext<AuthContextType | undefined>(
-  undefined
-);
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export function AuthProvider({
-  children
-}: {
-  children: ReactNode;
-}) {
-  const [user, setUser] =
-    useState<Models.User<Models.Preferences> | null>(null);
-
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
   const refreshUser = useCallback(async () => {
-    const currentUser = await getCurrentUser();
-    setUser(currentUser);
+    await auth.currentUser?.reload();
+    setUser(auth.currentUser);
   }, []);
 
   useEffect(() => {
-    refreshUser().finally(() => setLoading(false));
-  }, [refreshUser]);
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      setLoading(false);
+    });
+    return unsubscribe;
+  }, []);
 
   const login = async (email: string, password: string) => {
     await loginUser(email, password);
     await refreshUser();
   };
 
-  const register = async (
-    name: string,
-    email: string,
-    password: string
-  ) => {
+  const register = async (name: string, email: string, password: string) => {
     await registerUser(name, email, password);
     await refreshUser();
   };
@@ -71,16 +58,7 @@ export function AuthProvider({
   };
 
   return (
-    <AuthContext.Provider
-      value={{
-        user,
-        loading,
-        login,
-        register,
-        logout,
-        refreshUser
-      }}
-    >
+    <AuthContext.Provider value={{ user, loading, login, register, logout, refreshUser }}>
       {children}
     </AuthContext.Provider>
   );
@@ -88,12 +66,6 @@ export function AuthProvider({
 
 export function useAuth() {
   const context = useContext(AuthContext);
-
-  if (!context) {
-    throw new Error(
-      "useAuth must be used inside AuthProvider"
-    );
-  }
-
+  if (!context) throw new Error("useAuth must be used inside AuthProvider");
   return context;
 }
