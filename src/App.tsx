@@ -1,7 +1,6 @@
 
 import { useEffect, useState } from "react";
 import { Wallet } from "lucide-react";
-import { useAuth } from "./context/AuthContext";
 import WalletPanel from "./components/WalletPanel";
 import {
   Search,
@@ -53,7 +52,6 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [mobileMenu, setMobileMenu] = useState(false);
   const [walletOpen, setWalletOpen] = useState(false);
-  const { user } = useAuth();
 
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get("wallet") === "1") setWalletOpen(true);
