@@ -27,15 +27,51 @@ export default async function handler(req: any, res: any) {
       await db.runTransaction(async tx => {
         const snap = await tx.get(adRef);
         if (!snap.exists) throw Object.assign(new Error("Advert not found."), { status: 404 });
-        if (snap.data()?.status !== "pending_review") {
+        const campaign = snap.data()!;
+        if (campaign.status !== "pending_review") {
           throw Object.assign(new Error("This advert has already been reviewed."), { status: 409 });
         }
+
+        let walletRef: FirebaseFirestore.DocumentReference | null = null;
+        let refundRef: FirebaseFirestore.DocumentReference | null = null;
+        let walletSnap: FirebaseFirestore.DocumentSnapshot | null = null;
+        let refundSnap: FirebaseFirestore.DocumentSnapshot | null = null;
+        if (action === "reject") {
+          walletRef = db.collection("wallets").doc(String(campaign.userId));
+          refundRef = db.collection("walletTransactions").doc("ad_refund_" + adId.replace(/[^a-zA-Z0-9_-]/g, "_"));
+          [walletSnap, refundSnap] = await Promise.all([tx.get(walletRef), tx.get(refundRef)]);
+        }
+
         tx.update(adRef, {
           status: action === "approve" ? "approved" : "rejected",
           reviewedBy: user.uid,
           reviewedAt: FieldValue.serverTimestamp(),
           ...(action === "reject" ? { rejectionReason: rejectionReason || "Does not meet SUNNET advertising requirements." } : {})
         });
+
+        if (action === "reject" && walletRef && refundRef && walletSnap && !refundSnap?.exists) {
+          const wallet = walletSnap.data() || {};
+          const amount = Number(campaign.amount || 0);
+          if (Number.isSafeInteger(amount) && amount > 0) {
+            tx.set(walletRef, {
+              userId: campaign.userId,
+              currency: "NGN",
+              availableBalance: Number(wallet.availableBalance || 0) + amount,
+              reservedBalance: Number(wallet.reservedBalance || 0),
+              updatedAt: FieldValue.serverTimestamp()
+            }, { merge: true });
+            tx.create(refundRef, {
+              userId: campaign.userId,
+              type: "refund",
+              amount,
+              status: "completed",
+              reference: "refund_" + adId,
+              description: "Advertising fee refund — rejected campaign",
+              metadata: { adId },
+              createdAt: FieldValue.serverTimestamp()
+            });
+          }
+        }
       });
       return res.status(200).json({ success: true, status: action === "approve" ? "approved" : "rejected" });
     }
