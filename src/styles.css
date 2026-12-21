@@ -946,3 +946,16 @@ button {
 @media(max-width:700px){.wallet-nav-button{padding:9px;font-size:0;gap:0}.wallet-nav-button svg{width:18px;height:18px}.wallet-panel{padding:20px 16px}.wallet-actions-grid{grid-template-columns:1fr}.wallet-panel-head h2{font-size:24px}}
 
 .wallet-login-form{display:flex;flex-direction:column;gap:10px;margin-top:18px}.wallet-login-form label{font-size:11px;font-weight:700;color:#59645d}.wallet-login-form input{padding:12px;border:1px solid #e1e8e2;border-radius:9px;font-size:13px}.wallet-login-form button{padding:12px;border:0;border-radius:9px;background:#f47721;color:#fff;font-weight:800}
+
+
+/* SUNNET advertising campaign form */
+.advertise-panel .wallet-login-form textarea,
+.advertise-panel .wallet-login-form select,
+.advertise-panel .wallet-login-form input{width:100%;padding:12px;border:1px solid #e1e8e2;border-radius:9px;background:#fff;color:#17221d;font:inherit;font-size:13px;outline:none}
+.advertise-panel .wallet-login-form textarea{resize:vertical;min-height:105px}
+.ad-total{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid #edf0ed}
+.ad-total span{font-size:12px;color:#758079}
+.ad-total strong{font-size:21px}
+.advertise-panel .wallet-login-form button{display:flex;align-items:center;justify-content:center;gap:8px}
+.advertise-panel .wallet-login-form .wallet-secondary-button{background:#10251a;color:#fff}
+.advertise-button{border:0;cursor:pointer;font:inherit}
