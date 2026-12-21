@@ -253,13 +253,14 @@ export default function App() {
               audience.
             </p>
           </div>
-          <a href="#login" className="advertise-button">
+          <button type="button" className="advertise-button" onClick={() => setAdvertiseOpen(true)}>
             Get started <ArrowRight size={18} />
-          </a>
+          </button>
         </section>
       </main>
 
-      {walletOpen && <WalletPanel onClose={() => setWalletOpen(false)} />}\n      {advertiseOpen && <AdvertisePanel onClose={() => setAdvertiseOpen(false)} onOpenWallet={() => { setAdvertiseOpen(false); setWalletOpen(true); }} />}
+      {walletOpen && <WalletPanel onClose={() => setWalletOpen(false)} />}
+      {advertiseOpen && <AdvertisePanel onClose={() => setAdvertiseOpen(false)} onOpenWallet={() => { setAdvertiseOpen(false); setWalletOpen(true); }} />}
 
       <footer className="footer">
         <a className="brand" href="/">
