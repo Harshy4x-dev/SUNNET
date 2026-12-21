@@ -1,6 +1,5 @@
 
 import { useEffect, useState } from "react";
-import { Wallet } from "lucide-react";
 import WalletPanel from "./components/WalletPanel";
 import {
   Search,
@@ -15,7 +14,8 @@ import {
   Megaphone,
   Package,
   ChevronRight,
-  Sparkles
+  Sparkles,
+  Wallet
 } from "lucide-react";
 
 const categories = [
