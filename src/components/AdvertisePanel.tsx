@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Megaphone, X, Wallet } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
@@ -12,6 +12,8 @@ const packages = [
 
 const money = (value: number) => new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(value);
 
+type Campaign = { id: string; adId: string; userId: string; businessName: string; headline: string; description: string; amount: number; durationDays: number; destinationUrl?: string | null };
+
 export default function AdvertisePanel({ onClose, onOpenWallet }: { onClose: () => void; onOpenWallet: () => void }) {
   const { user } = useAuth();
   const [businessName, setBusinessName] = useState("");
@@ -21,6 +23,47 @@ export default function AdvertisePanel({ onClose, onOpenWallet }: { onClose: () 
   const [days, setDays] = useState(7);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [adminCampaigns, setAdminCampaigns] = useState<Campaign[]>([]);
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  async function loadAdminQueue() {
+    if (!user) return;
+    try {
+      const token = await user.getIdToken();
+      const response = await fetch("/api/admin/ads", { headers: { Authorization: "Bearer " + token } });
+      if (!response.ok) throw new Error("Not an admin");
+      const data = await response.json();
+      setAdminCampaigns(data.campaigns || []);
+      setIsAdmin(true);
+    } catch {
+      setAdminCampaigns([]);
+      setIsAdmin(false);
+    }
+  }
+
+  useEffect(() => { loadAdminQueue(); }, [user?.uid]);
+
+  async function reviewAd(adId: string, action: "approve" | "reject") {
+    if (!user) return;
+    setBusy(true);
+    setMessage("");
+    try {
+      const token = await user.getIdToken();
+      const response = await fetch("/api/admin/ads", {
+        method: "POST",
+        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify({ adId, action })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Could not review advert.");
+      setMessage(action === "approve" ? "Advert approved." : "Advert rejected.");
+      await loadAdminQueue();
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Could not review advert.");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -75,6 +118,24 @@ export default function AdvertisePanel({ onClose, onOpenWallet }: { onClose: () 
             <button disabled={busy}><Megaphone size={17} /> {busy ? "Submitting…" : "Pay with SUNNET wallet"}</button>
             <button type="button" className="wallet-secondary-button" onClick={onOpenWallet}><Wallet size={16} /> Open wallet / Add money</button>
           </form>
+        )}
+        {isAdmin && (
+          <div className="wallet-history ad-review-queue">
+            <h3>Advertising review queue</h3>
+            {adminCampaigns.length === 0 ? <p className="wallet-empty">No adverts are waiting for review.</p> : adminCampaigns.map(ad => (
+              <article className="wallet-admin-request" key={ad.id}>
+                <strong>{ad.businessName} — {money(ad.amount)}</strong>
+                <p>{ad.headline}</p>
+                <p>{ad.description}</p>
+                <small>{ad.durationDays} days · User: {ad.userId}</small>
+                {ad.destinationUrl && <a href={ad.destinationUrl} target="_blank" rel="noreferrer">Open destination link</a>}
+                <div className="wallet-admin-buttons">
+                  <button disabled={busy} onClick={() => reviewAd(ad.adId, "approve")}>Approve advert</button>
+                  <button className="wallet-reject" disabled={busy} onClick={() => reviewAd(ad.adId, "reject")}>Reject</button>
+                </div>
+              </article>
+            ))}
+          </div>
         )}
         <div className="wallet-panel-foot"><Megaphone size={15} /> Submitted adverts enter review before publication.</div>
       </section>
