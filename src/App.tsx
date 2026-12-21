@@ -88,9 +88,7 @@ export default function App() {
             <span>Cart</span>
           </button>
 
-          <a className="login-button" href="#login">
-            Log in
-          </a>
+          <button className="login-button" onClick={() => setWalletOpen(true)}>Log in</button>
 
           <button
             className="icon-button menu-button"
