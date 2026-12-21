@@ -1,3 +1,4 @@
+import type { DocumentReference, DocumentSnapshot } from "firebase-admin/firestore";
 import { adminDb, FieldValue, requireAdmin, requireUser, sendError } from "../_lib/firebaseAdmin";
 
 export default async function handler(req: any, res: any) {
@@ -32,9 +33,9 @@ export default async function handler(req: any, res: any) {
           throw Object.assign(new Error("This advert has already been reviewed."), { status: 409 });
         }
 
-        let walletRef: FirebaseFirestore.DocumentReference | null = null;
+        let walletRef: DocumentReference | null = null;
         let refundRef: FirebaseFirestore.DocumentReference | null = null;
-        let walletSnap: FirebaseFirestore.DocumentSnapshot | null = null;
+        let walletSnap: DocumentSnapshot | null = null;
         let refundSnap: FirebaseFirestore.DocumentSnapshot | null = null;
         if (action === "reject") {
           walletRef = db.collection("wallets").doc(String(campaign.userId));
