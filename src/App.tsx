@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import WalletPanel from "./components/WalletPanel";
+import AdvertisePanel from "./components/AdvertisePanel";
 import {
   Search,
   ShoppingCart,
@@ -52,6 +53,7 @@ export default function App() {
   const [search, setSearch] = useState("");
   const [mobileMenu, setMobileMenu] = useState(false);
   const [walletOpen, setWalletOpen] = useState(false);
+  const [advertiseOpen, setAdvertiseOpen] = useState(false);
 
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get("wallet") === "1") setWalletOpen(true);
@@ -257,7 +259,7 @@ export default function App() {
         </section>
       </main>
 
-      {walletOpen && <WalletPanel onClose={() => setWalletOpen(false)} />}
+      {walletOpen && <WalletPanel onClose={() => setWalletOpen(false)} />}\n      {advertiseOpen && <AdvertisePanel onClose={() => setAdvertiseOpen(false)} onOpenWallet={() => { setAdvertiseOpen(false); setWalletOpen(true); }} />}
 
       <footer className="footer">
         <a className="brand" href="/">
