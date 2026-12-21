@@ -6,7 +6,7 @@ export default async function handler(req: any, res: any) {
   try {
     const user = await requireUser(req);
     const amount = Number(req.body?.amount);
-    if (!Number.isFinite(amount) || amount < 100 || amount > 5000000) {
+    if (!Number.isSafeInteger(amount) || amount < 100 || amount > 5000000) {
       return res.status(400).json({ error: "Enter an amount between ₦100 and ₦5,000,000." });
     }
     const secret = process.env.FLUTTERWAVE_SECRET_KEY;
