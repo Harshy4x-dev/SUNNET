@@ -37,6 +37,14 @@ export default function WalletPanel({ onClose }: { onClose: () => void }) {
   }
 
   async function refresh() {
+    const params = new URLSearchParams(window.location.search);
+    const txRef = params.get("tx_ref");
+    const transactionId = params.get("transaction_id");
+    if (txRef && transactionId) {
+      await api("/api/wallet/verify", "POST", { txRef, transactionId });
+      window.history.replaceState({}, "", window.location.pathname);
+      setMessage("Your wallet funding has been verified.");
+    }
     const data = await api("/api/wallet");
     setWallet(data.wallet);
     setTransactions(data.transactions || []);
@@ -110,13 +118,13 @@ export default function WalletPanel({ onClose }: { onClose: () => void }) {
             <form onSubmit={fundWallet} className="wallet-action-card">
               <h3><ArrowDownToLine size={17} /> Add money</h3>
               <label htmlFor="wallet-fund-amount">Amount (NGN)</label>
-              <input id="wallet-fund-amount" type="number" min="100" max="5000000" step="1" value={amount} onChange={e => setAmount(e.target.value)} placeholder="e.g. 5000" required />
+              <input id="wallet-fund-amount" type="number" min="100" max="5000000" step="1" value={depositAmount} onChange={e => setDepositAmount(e.target.value)} placeholder="e.g. 5000" required />
               <button disabled={busy}>Fund with Flutterwave</button>
             </form>
             <form onSubmit={requestWithdrawal} className="wallet-action-card">
               <h3><ArrowUpFromLine size={17} /> Withdraw money</h3>
               <label htmlFor="wallet-withdraw-amount">Amount (minimum ₦1,000)</label>
-              <input id="wallet-withdraw-amount" type="number" min="1000" step="1" value={amount} onChange={e => setAmount(e.target.value)} placeholder="e.g. 5000" required />
+              <input id="wallet-withdraw-amount" type="number" min="1000" step="1" value={withdrawAmount} onChange={e => setWithdrawAmount(e.target.value)} placeholder="e.g. 5000" required />
               <input aria-label="Bank name" value={bankName} onChange={e => setBankName(e.target.value)} placeholder="Bank name" required />
               <input aria-label="Account name" value={accountName} onChange={e => setAccountName(e.target.value)} placeholder="Account name" required />
               <input aria-label="Account number" inputMode="numeric" maxLength={10} value={accountNumber} onChange={e => setAccountNumber(e.target.value.replace(/\D/g, "").slice(0, 10))} placeholder="10-digit account number" required />
