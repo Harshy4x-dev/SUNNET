@@ -6,7 +6,7 @@ export default async function handler(req: any, res: any) {
     requireAdmin(user.uid);
     const db = adminDb();
     if (req.method === "GET") {
-      const rows = await db.collection("withdrawalRequests").where("status", "==", "pending").orderBy("createdAt", "asc").limit(100).get();
+      const rows = await db.collection("withdrawalRequests").where("status", "==", "pending").limit(100).get();
       return res.status(200).json({ withdrawals: rows.docs.map(d => ({ id: d.id, ...d.data() })) });
     }
     if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed." });
