@@ -944,3 +944,5 @@ button {
 .wallet-admin-buttons .wallet-reject{background:#e9eeea;color:#26352b}
 .wallet-panel-foot{display:flex;align-items:center;gap:7px;margin-top:25px;padding-top:15px;border-top:1px solid #e9eeea;color:#758079;font-size:10px}
 @media(max-width:700px){.wallet-nav-button{padding:9px;font-size:0;gap:0}.wallet-nav-button svg{width:18px;height:18px}.wallet-panel{padding:20px 16px}.wallet-actions-grid{grid-template-columns:1fr}.wallet-panel-head h2{font-size:24px}}
+
+.wallet-login-form{display:flex;flex-direction:column;gap:10px;margin-top:18px}.wallet-login-form label{font-size:11px;font-weight:700;color:#59645d}.wallet-login-form input{padding:12px;border:1px solid #e1e8e2;border-radius:9px;font-size:13px}.wallet-login-form button{padding:12px;border:0;border-radius:9px;background:#f47721;color:#fff;font-weight:800}
