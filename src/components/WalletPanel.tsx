@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowDownToLine, ArrowUpFromLine, Clock3, Wallet as WalletIcon, X } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
@@ -13,7 +13,8 @@ export default function WalletPanel({ onClose }: { onClose: () => void }) {
   const [wallet, setWallet] = useState<WalletData>({ availableBalance: 0, reservedBalance: 0, currency: "NGN" });
   const [transactions, setTransactions] = useState<WalletTransaction[]>([]);
   const [withdrawals, setWithdrawals] = useState<Withdrawal[]>([]);
-  const [amount, setAmount] = useState("");
+  const [depositAmount, setDepositAmount] = useState("");
+  const [withdrawAmount, setWithdrawAmount] = useState("");
   const [bankName, setBankName] = useState("");
   const [accountName, setAccountName] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
@@ -53,11 +54,11 @@ export default function WalletPanel({ onClose }: { onClose: () => void }) {
     refresh().catch(error => setMessage(error.message));
   }, [user?.uid]);
 
-  async function fundWallet(event: React.FormEvent) {
+  async function fundWallet(event: FormEvent) {
     event.preventDefault();
     setBusy(true); setMessage("");
     try {
-      const data = await api("/api/wallet/deposit", "POST", { amount: Number(amount) });
+      const data = await api("/api/wallet/deposit", "POST", { amount: Number(depositAmount) });
       window.location.assign(data.checkoutUrl);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not start wallet funding.");
@@ -65,12 +66,12 @@ export default function WalletPanel({ onClose }: { onClose: () => void }) {
     }
   }
 
-  async function requestWithdrawal(event: React.FormEvent) {
+  async function requestWithdrawal(event: FormEvent) {
     event.preventDefault();
     setBusy(true); setMessage("");
     try {
-      await api("/api/wallet/withdraw", "POST", { amount: Number(amount), bankName, accountName, accountNumber });
-      setAmount(""); setBankName(""); setAccountName(""); setAccountNumber("");
+      await api("/api/wallet/withdraw", "POST", { amount: Number(withdrawAmount), bankName, accountName, accountNumber });
+      setWithdrawAmount(""); setBankName(""); setAccountName(""); setAccountNumber("");
       setMessage("Withdrawal request submitted for review.");
       await refresh();
     } catch (error) {
