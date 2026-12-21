@@ -1,5 +1,8 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Wallet } from "lucide-react";
+import { useAuth } from "./context/AuthContext";
+import WalletPanel from "./components/WalletPanel";
 import {
   Search,
   ShoppingCart,
@@ -49,6 +52,12 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(false);
   const [search, setSearch] = useState("");
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [walletOpen, setWalletOpen] = useState(false);
+  const { user } = useAuth();
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("wallet") === "1") setWalletOpen(true);
+  }, []);
 
   return (
     <div className={darkMode ? "app dark" : "app"}>
@@ -73,6 +82,8 @@ export default function App() {
           >
             {darkMode ? <Sun size={19} /> : <Moon size={19} />}
           </button>
+
+          <button className="wallet-nav-button" onClick={() => setWalletOpen(true)}><Wallet size={17} /> Wallet</button>
 
           <button className="cart-button" aria-label="Shopping cart">
             <ShoppingCart size={19} />
@@ -249,6 +260,8 @@ export default function App() {
           </a>
         </section>
       </main>
+
+      {walletOpen && <WalletPanel onClose={() => setWalletOpen(false)} />}
 
       <footer className="footer">
         <a className="brand" href="/">
