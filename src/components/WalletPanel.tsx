@@ -9,10 +9,12 @@ type Withdrawal = { id: string; userId: string; amount: number; bankName: string
 const money = (value: number) => new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 2 }).format(value || 0);
 
 export default function WalletPanel({ onClose }: { onClose: () => void }) {
-  const { user } = useAuth();
+  const { user, login } = useAuth();
   const [wallet, setWallet] = useState<WalletData>({ availableBalance: 0, reservedBalance: 0, currency: "NGN" });
   const [transactions, setTransactions] = useState<WalletTransaction[]>([]);
   const [withdrawals, setWithdrawals] = useState<Withdrawal[]>([]);
+  const [loginEmail, setLoginEmail] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
   const [depositAmount, setDepositAmount] = useState("");
   const [withdrawAmount, setWithdrawAmount] = useState("");
   const [bankName, setBankName] = useState("");
@@ -62,6 +64,13 @@ export default function WalletPanel({ onClose }: { onClose: () => void }) {
     refresh().catch(error => setMessage(error.message));
   }, [user?.uid]);
 
+  async function signIn(event: FormEvent) {
+    event.preventDefault(); setBusy(true); setMessage("");
+    try { await login(loginEmail.trim(), loginPassword); setLoginPassword(""); }
+    catch (error) { setMessage(error instanceof Error ? error.message : "Unable to sign in."); }
+    finally { setBusy(false); }
+  }
+
   async function fundWallet(event: FormEvent) {
     event.preventDefault();
     setBusy(true); setMessage("");
@@ -107,7 +116,7 @@ export default function WalletPanel({ onClose }: { onClose: () => void }) {
           <div><span className="wallet-kicker">YOUR SUNNET ACCOUNT</span><h2 id="wallet-title">My Wallet</h2></div>
           <button className="wallet-close" onClick={onClose} aria-label="Close wallet"><X size={20} /></button>
         </div>
-        {!user ? <p className="wallet-notice">Please log in to access your SUNNET wallet.</p> : <>
+        {!user ? <form className="wallet-login-form" onSubmit={signIn}><p className="wallet-notice">Sign in to your SUNNET account to access your wallet.</p>{message && <p className="wallet-message">{message}</p>}<label htmlFor="wallet-login-email">Email address</label><input id="wallet-login-email" type="email" autoComplete="email" value={loginEmail} onChange={e => setLoginEmail(e.target.value)} required /><label htmlFor="wallet-login-password">Password</label><input id="wallet-login-password" type="password" autoComplete="current-password" value={loginPassword} onChange={e => setLoginPassword(e.target.value)} required /><button disabled={busy}>Sign in</button></form> : <>
           <div className="wallet-balance-card">
             <span>Available balance</span>
             <strong>{money(wallet.availableBalance)}</strong>
