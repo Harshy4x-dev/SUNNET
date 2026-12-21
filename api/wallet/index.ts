@@ -16,10 +16,10 @@ export default async function handler(req: any, res: any) {
     });
     const wallet = await walletRef.get();
     const transactions = await db.collection("walletTransactions")
-      .where("userId", "==", user.uid).orderBy("createdAt", "desc").limit(30).get();
+      .where("userId", "==", user.uid).limit(30).get();
     return res.status(200).json({
       wallet: wallet.data(),
-      transactions: transactions.docs.map(doc => ({ id: doc.id, ...doc.data() }))
+      transactions: transactions.docs.map(doc => ({ id: doc.id, ...doc.data() })).sort((a: any, b: any) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0))
     });
   } catch (error) { return sendError(res, error); }
 }
