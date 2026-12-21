@@ -1,4 +1,4 @@
-import { adminDb, FieldValue, requireAdmin, requireUser, sendError } from "../_lib/firebaseAdmin";
+import { adminDb, requireAdmin, requireUser, sendError } from "../_lib/firebaseAdmin";
 
 export default async function handler(req: any, res: any) {
   try {
