@@ -906,3 +906,41 @@ button {
     font-size: 37px;
   }
 }
+
+
+/* SUNNET unified wallet */
+.wallet-nav-button{display:flex;align-items:center;gap:7px;padding:10px 13px;border:1px solid var(--border);border-radius:11px;background:#fff;color:var(--dark);font-size:12px;font-weight:800}
+.wallet-backdrop{position:fixed;inset:0;z-index:100;display:flex;justify-content:flex-end;background:rgba(8,18,13,.55);backdrop-filter:blur(4px)}
+.wallet-panel{width:min(560px,100%);height:100%;overflow:auto;background:#fff;color:#17221d;padding:25px;box-shadow:-15px 0 50px rgba(0,0,0,.18)}
+.wallet-panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.wallet-kicker{font-size:9px;letter-spacing:1.5px;font-weight:800;color:#159b62}
+.wallet-panel-head h2{font:800 27px Manrope,sans-serif;margin-top:4px}
+.wallet-close{width:38px;height:38px;border:1px solid #e9eeea;border-radius:12px;background:#fff}
+.wallet-balance-card{padding:23px;border-radius:18px;background:#10251a;color:#fff;display:flex;flex-direction:column;gap:8px}
+.wallet-balance-card span,.wallet-balance-card small{font-size:12px;color:#c4d8ca}
+.wallet-balance-card strong{font:800 34px Manrope,sans-serif}
+.wallet-message,.wallet-notice{padding:12px;margin:14px 0;border-radius:10px;background:#fff3e9;color:#8c4816;font-size:12px}
+.wallet-actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}
+.wallet-action-card{padding:15px;border:1px solid #e9eeea;border-radius:15px;display:flex;flex-direction:column;gap:9px}
+.wallet-action-card h3,.wallet-history h3{display:flex;align-items:center;gap:8px;font-size:14px}
+.wallet-action-card h3 svg,.wallet-history h3 svg{color:#159b62}
+.wallet-action-card label{font-size:10px;color:#758079}
+.wallet-action-card input,.wallet-admin-request input{width:100%;min-width:0;padding:10px;border:1px solid #e1e8e2;border-radius:9px;font-size:11px;outline:none}
+.wallet-action-card button,.wallet-admin-buttons button{padding:11px;border:0;border-radius:9px;background:#f47721;color:#fff;font-size:11px;font-weight:800}
+.wallet-action-card button:disabled,.wallet-admin-buttons button:disabled{opacity:.5}
+.wallet-history{margin-top:24px}
+.wallet-history h3{margin-bottom:12px}
+.wallet-empty{padding:18px;background:#f7f9f7;border-radius:11px;color:#758079;font-size:12px}
+.wallet-transaction{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #edf0ed}
+.wallet-transaction div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.wallet-transaction strong{font-size:12px}
+.wallet-transaction small,.wallet-admin-request small{font-size:10px;color:#758079}
+.wallet-transaction b{font-size:12px;white-space:nowrap}
+.wallet-admin-request{padding:14px;margin-bottom:10px;border:1px solid #e9eeea;border-radius:12px;display:grid;gap:8px}
+.wallet-admin-request strong{font-size:15px}
+.wallet-admin-request p{font-size:11px}
+.wallet-admin-buttons{display:flex;gap:8px}
+.wallet-admin-buttons button{flex:1}
+.wallet-admin-buttons .wallet-reject{background:#e9eeea;color:#26352b}
+.wallet-panel-foot{display:flex;align-items:center;gap:7px;margin-top:25px;padding-top:15px;border-top:1px solid #e9eeea;color:#758079;font-size:10px}
+@media(max-width:700px){.wallet-nav-button{padding:9px;font-size:0;gap:0}.wallet-nav-button svg{width:18px;height:18px}.wallet-panel{padding:20px 16px}.wallet-actions-grid{grid-template-columns:1fr}.wallet-panel-head h2{font-size:24px}}
