@@ -46,3 +46,15 @@ Withdrawals are manual bank transfers in this first version. The admin reviews t
 - Firestore client rules deny direct wallet balance changes.
 
 Ad-posting charges and seller-sale earnings must be connected to their respective posting and completed-order workflows before those activities can debit or credit the wallet. Those workflows are not present in this current frontend foundation yet.
+
+
+## Server-side marketplace integration
+
+Use `api/_lib/walletLedger.ts` from trusted Vercel API routes only:
+
+- `debitWallet(db, entry)` atomically deducts an available balance and writes an idempotent ledger entry. Use it for a validated ad package or a buyer checkout.
+- `creditWallet(db, entry)` atomically credits a wallet and writes an idempotent ledger entry. Use it only after a verified refund or completed seller order.
+- Each call requires a unique, stable reference. Retrying the same user/reference/direction will not apply the balance change twice.
+- Never expose a generic credit endpoint to the browser. The browser must not choose its own credit amount or claim that an order is completed.
+
+The helpers are prepared, but they are not wired to ad creation or order completion yet. The current app has no functioning posting or checkout workflow to call them from. When those workflows are implemented, validate the listing/order and payment state first, then call the helper in the trusted server route.
