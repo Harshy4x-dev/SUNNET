@@ -26,7 +26,7 @@ export async function requireUser(req: any) {
 }
 
 export function requireAdmin(uid: string) {
-  const allowed = (process.env.SUNNET_ADMIN_UIDS || "").split(",").map(v => v.trim()).filter(Boolean);
+  const allowed = [process.env.SUNNET_ADMIN_UID, ...(process.env.SUNNET_ADMIN_UIDS || "").split(",")].map(v => (v || "").trim()).filter(Boolean);
   if (!allowed.includes(uid)) throw Object.assign(new Error("Administrator access required."), { status: 403 });
 }
 
