@@ -49,7 +49,7 @@ const features = [
 ];
 
 export default function App() {
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => { try { return (localStorage.getItem("sunnet-theme") || "dark") === "dark"; } catch { return true; } });
   const [search, setSearch] = useState("");
   const [mobileMenu, setMobileMenu] = useState(false);
   const [walletOpen, setWalletOpen] = useState(false);
