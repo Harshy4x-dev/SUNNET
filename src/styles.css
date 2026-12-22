@@ -1089,3 +1089,145 @@ button {
 .app:not(.dark) .wallet-action-card{background:var(--card)}
 .app:not(.dark) .wallet-action-card input,.app:not(.dark) .wallet-admin-request input,.app:not(.dark) .wallet-login-form input,.app:not(.dark) .advertise-panel .wallet-login-form textarea,.app:not(.dark) .advertise-panel .wallet-login-form select,.app:not(.dark) .advertise-panel .wallet-login-form input{background:#fff;color:var(--ink)}
 .app:not(.dark) .wallet-message,.app:not(.dark) .wallet-notice{color:#8c4816;background:#fff3e9;border-color:#F9A00833}
+
+
+/* SUNNET homepage — faithful implementation of the owner's supplied HTML */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+:root{--navy:#0B1B3B;--orange:#F9A008;--clay:#C8553D;--green:#1F7A5A;--cyan:#38E1FF;--cream:#F7F4EF;--bg:#040A18;--card:#0B1530;--ink:#EAF1FF;--muted:#9FB0CC;--line:#1B2B50;--soft:#101D3D;--grid:#ffffff0a;font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+:root[data-theme="light"]{--bg:#FAF7F2;--card:#fff;--ink:#0B1B3B;--muted:#5F6B80;--line:#E9E2D6;--soft:#F1ECE2;--grid:#0b1b3b0b}
+html{scroll-behavior:smooth}body{margin:0;min-width:320px;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.sunnet-app{min-height:100vh;background:var(--bg);color:var(--ink);position:relative;isolation:isolate}
+.sunnet-app *{box-sizing:border-box}.sunnet-app a{color:inherit;text-decoration:none}.sunnet-app button,.sunnet-app input{font:inherit}
+.sunnet-app:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 45% at 85% 0%,#F9A00822,transparent 60%),radial-gradient(45% 45% at 0% 35%,#38E1FF18,transparent 60%),linear-gradient(var(--grid) 1px,transparent 1px) 0 0/46px 46px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/46px 46px}
+.sunnet-app h1,.sunnet-app h2,.sunnet-app h3{font-family:"Space Grotesk",sans-serif;margin:0;letter-spacing:-.03em;line-height:1.05}
+.sunnet-app .wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+.sunnet-app .kente{height:10px;background:repeating-linear-gradient(90deg,var(--orange) 0 18px,#26385A 18px 26px,var(--green) 26px 44px,var(--clay) 44px 52px,#F7F4EF 52px 56px);box-shadow:0 0 28px #F9A00866}
+.sunnet-app .site-header{position:sticky;top:0;z-index:40;padding:12px 0}
+.sunnet-app .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:8px 10px 8px 18px;box-shadow:0 0 0 1px #38E1FF14,0 12px 40px #0005}
+.sunnet-app .brand,.sunnet-app .f-brand{display:flex;align-items:center;gap:9px;color:var(--ink)}
+.sunnet-app .brand img{width:36px;height:36px;object-fit:contain;border-radius:10px}
+.sunnet-app .brand b{font:800 21px "Space Grotesk";letter-spacing:-.05em}.sunnet-app .brand b i,.sunnet-app .f-brand b i{color:var(--orange);font-style:normal}
+.sunnet-app .nav{display:flex;gap:26px;position:static;background:none;border:0;padding:0}
+.sunnet-app .nav a{font-size:14px;font-weight:600;color:var(--muted);transition:color .2s}
+.sunnet-app .nav a:hover{color:var(--orange)}
+.sunnet-app .actions{display:flex;align-items:center;gap:8px}
+.sunnet-app .icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px}
+.sunnet-app .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:700;border:1px solid transparent;transition:transform .2s,background .2s;cursor:pointer}
+.sunnet-app .btn:hover{transform:translateY(-2px)}
+.sunnet-app .btn-dark{background:var(--orange);color:var(--navy);box-shadow:0 0 26px #F9A00855}
+.sunnet-app .btn-dark:hover{background:var(--orange);color:var(--navy);box-shadow:0 0 34px #F9A008aa}
+.sunnet-app .btn-line{border-color:var(--line);background:var(--card)}
+.sunnet-app .btn-line:hover{border-color:var(--orange)}
+.sunnet-app .menu{display:none}
+.sunnet-app .hero{padding:52px 0 40px;position:relative;overflow:hidden;background:transparent;display:block;min-height:0}
+.sunnet-app .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;z-index:1}
+.sunnet-app #net{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.sunnet-app .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid #38E1FF33;border-radius:999px;background:var(--card);font:700 11px "JetBrains Mono";letter-spacing:.06em;text-transform:uppercase;color:var(--cyan)}
+.sunnet-app .tag:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #1F7A5A33}
+.sunnet-app h1{font-size:clamp(46px,6.4vw,84px);margin:22px 0 18px}
+.sunnet-app h1 em{font-style:normal;background:linear-gradient(90deg,var(--orange),#ff7a59,var(--cyan),var(--orange));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sunnet-flow 8s linear infinite;filter:drop-shadow(0 0 22px #F9A00844)}
+@keyframes sunnet-flow{to{background-position:300% 0}}
+.sunnet-app .lead{max-width:520px;color:var(--muted);font-size:17px;margin:0 0 28px}
+.sunnet-app .search{display:flex;gap:6px;max-width:560px;padding:6px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:0 14px 40px #0b1b3b14}
+.sunnet-app .search:focus-within{border-color:var(--cyan);box-shadow:0 0 0 3px #38E1FF33,0 0 40px #38E1FF33}
+.sunnet-app .search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:500 15px "DM Sans";padding:0 16px;outline:0}
+.sunnet-app .search .btn{flex-shrink:0}
+.sunnet-app .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.sunnet-app .chips a{font-size:12px;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--soft);color:var(--muted);transition:.2s}
+.sunnet-app .chips a:hover{background:var(--orange);color:var(--navy)}
+.sunnet-app .hud{display:flex;gap:20px;flex-wrap:wrap;margin-top:26px;font:500 11px "JetBrains Mono";letter-spacing:.1em;color:var(--muted)}
+.sunnet-app .hud span{display:inline-flex;align-items:center;gap:8px}
+.sunnet-app .hud span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:sunnet-blink 2s ease-in-out infinite}
+@keyframes sunnet-blink{50%{opacity:.25}}
+.sunnet-app .bento{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 150px 130px;gap:12px}
+.sunnet-app .tile{border-radius:22px;padding:20px;position:relative;overflow:hidden;border:1px solid #ffffff1c;box-shadow:inset 0 1px 0 #ffffff1f}
+.sunnet-app .tile:after{content:"";position:absolute;right:12px;top:12px;width:14px;height:14px;border-top:2px solid #ffffff90;border-right:2px solid #ffffff90;border-radius:0 5px 0 0;opacity:.6}
+.sunnet-app .pat{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M18 4l14 14-14 14L4 18z' fill='none' stroke='%23fff' stroke-opacity='.16' stroke-width='1.5'/%3E%3Ccircle cx='18' cy='18' r='2' fill='%23fff' fill-opacity='.2'/%3E%3C/svg%3E")}
+.sunnet-app .t-logo{grid-row:span 2;background-color:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:space-between;background-image:radial-gradient(circle at 50% 45%,#1b3a7a66,transparent 65%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M18 4l14 14-14 14L4 18z' fill='none' stroke='%23fff' stroke-opacity='.12' stroke-width='1.5'/%3E%3C/svg%3E");box-shadow:0 0 70px #38E1FF22,inset 0 1px 0 #ffffff1f}
+.sunnet-app .t-logo:before{content:"";position:absolute;left:0;right:0;top:-70px;height:70px;background:linear-gradient(transparent,#38E1FF33,transparent);animation:sunnet-scan 4.5s linear infinite}
+@keyframes sunnet-scan{to{top:100%}}
+.sunnet-app .orb{width:120px;height:120px;border-radius:50%;background:#fff;display:grid;place-items:center;margin:auto;overflow:hidden;animation:sunnet-pulse 4s ease-in-out infinite}
+.sunnet-app .orb img{width:92px;height:92px;object-fit:contain;border-radius:22px}
+@keyframes sunnet-pulse{0%,100%{box-shadow:0 0 0 14px #ffffff12,0 0 0 30px #ffffff08,0 0 50px #F9A00855}50%{box-shadow:0 0 0 20px #ffffff0d,0 0 0 40px #ffffff05,0 0 90px #F9A00899}}
+.sunnet-app .t-logo small,.sunnet-app .t-route small{font:800 10px "JetBrains Mono";letter-spacing:.16em;opacity:.8}
+.sunnet-app .t-route{background-color:var(--orange);color:var(--navy);box-shadow:0 0 50px #F9A00833}
+.sunnet-app .t-route h3{font-size:24px;margin-top:10px}.sunnet-app .t-route p{margin:6px 0 0;font-size:12px;font-weight:600}
+.sunnet-app .t-list{background:linear-gradient(160deg,#ffffff0d,#ffffff03),var(--card);border:1px solid #38E1FF33;display:flex;flex-direction:column;justify-content:center;gap:2px;box-shadow:0 0 40px #38E1FF14}
+.sunnet-app .t-list b{font:800 19px "Space Grotesk";letter-spacing:-.03em}.sunnet-app .t-list b:nth-child(odd){color:var(--orange)}.sunnet-app .t-list b:nth-child(even){color:var(--cyan)}
+.sunnet-app .t-green{grid-column:span 2;background-color:var(--green);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 0 50px #1F7A5A55}
+.sunnet-app .t-green h3{font-size:22px}.sunnet-app .t-green span{font-size:26px;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;flex-shrink:0}
+.sunnet-app .marquee{overflow:hidden;border-block:1px solid #38E1FF22;background:transparent;padding:16px 0}
+.sunnet-app .track{display:flex;gap:44px;width:max-content;animation:sunnet-slide 32s linear infinite;font:700 13px "JetBrains Mono";letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sunnet-app .track span:nth-child(3n+1){color:var(--orange)}.sunnet-app .track span:nth-child(3n+2){color:var(--cyan)}
+@keyframes sunnet-slide{to{transform:translateX(-50%)}}
+.sunnet-app .section{padding:84px 0}
+.sunnet-app .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+.sunnet-app .head h2{font-size:clamp(32px,4.4vw,52px);margin-top:12px}
+.sunnet-app .head p{max-width:380px;color:var(--muted);margin:0}
+.sunnet-app .eyebrow{font:800 11px "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.sunnet-app .eyebrow:before{content:"// "}
+.sunnet-app .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sunnet-app .step{background:linear-gradient(160deg,#ffffff0e,#ffffff02),var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;transition:transform .25s,box-shadow .25s;backdrop-filter:blur(10px)}
+.sunnet-app .step:hover{transform:translateY(-6px);border-color:#38E1FF66;box-shadow:0 0 0 1px #38E1FF44,0 24px 60px #38E1FF1c}
+.sunnet-app .step .n{font:800 64px/1 "Space Grotesk";letter-spacing:-.06em;background:linear-gradient(135deg,var(--orange),var(--clay));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px #F9A00855)}
+.sunnet-app .step h3{font-size:24px;margin:18px 0 8px}.sunnet-app .step p{color:var(--muted);margin:0 0 18px;font-size:15px}
+.sunnet-app .step a{font-size:13px;font-weight:800;color:var(--orange)}
+.sunnet-app .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sunnet-app .cat{position:relative;overflow:hidden;isolation:isolate;min-height:200px;justify-content:flex-end;padding:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 22%,transparent),transparent 62%),var(--card);border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;transition:.25s}
+.sunnet-app .cat.big{grid-column:span 2;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 22%,transparent),transparent 62%),var(--card);border-color:var(--line);color:var(--ink)}
+.sunnet-app .cat:hover{background:linear-gradient(160deg,color-mix(in srgb,var(--a) 36%,transparent),transparent 72%),var(--card);color:var(--ink);border-color:var(--a);box-shadow:0 0 0 1px color-mix(in srgb,var(--a) 50%,transparent),0 24px 60px color-mix(in srgb,var(--a) 22%,transparent);transform:translateY(-4px)}
+.sunnet-app .cat b{display:block;font:800 18px "Space Grotesk";margin-bottom:3px}.sunnet-app .cat small{display:block;color:var(--muted);font-size:12px}
+.sunnet-app .cat .art{position:absolute;right:16px;top:14px;width:112px;height:112px;z-index:-1;fill:none;stroke:var(--a);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--a) 55%,transparent));transition:transform .5s}
+.sunnet-app .cat.big .art{width:150px;height:150px}.sunnet-app .cat .art .f{fill:color-mix(in srgb,var(--a) 20%,transparent)}.sunnet-app .cat .art .s{stroke:var(--ink);stroke-opacity:.75}
+.sunnet-app .cat:hover .art{transform:scale(1.12) rotate(-4deg)}
+.sunnet-app .cat .ph{position:absolute;inset:0;z-index:-2;background:center/cover no-repeat;opacity:0;transition:opacity .5s,transform .8s}
+.sunnet-app .cat.has-photo{color:#fff;border-color:#ffffff22}.sunnet-app .cat.has-photo .ph{opacity:1}.sunnet-app .cat.has-photo:hover .ph{transform:scale(1.07)}
+.sunnet-app .cat.has-photo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#040a1822 20%,#040a18ee)}
+.sunnet-app .cat.has-photo b,.sunnet-app .cat.has-photo:hover b{color:#fff}.sunnet-app .cat.has-photo small,.sunnet-app .cat.has-photo:hover small{color:#d6deec}.sunnet-app .cat:after{content:"";position:absolute;left:22px;bottom:0;width:36px;height:3px;border-radius:3px;background:var(--a);box-shadow:0 0 14px var(--a);transition:width .3s}.sunnet-app .cat:hover:after{width:calc(100% - 44px)}
+.sunnet-app .global{background:radial-gradient(circle at 92% 0%,#38E1FF26,transparent 50%),linear-gradient(160deg,#0f2250,#060e26);color:#fff;border:1px solid #38E1FF33;border-radius:32px;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;overflow:hidden;box-shadow:0 0 80px #38E1FF14}
+.sunnet-app .global:before{content:"";position:absolute;inset:0;opacity:.7;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 6l18 18-18 18L6 24z' fill='none' stroke='%23fff' stroke-opacity='.07' stroke-width='1.5'/%3E%3C/svg%3E")}
+.sunnet-app .global>*{position:relative}.sunnet-app .global h2{font-size:clamp(32px,4.4vw,54px);margin:14px 0}.sunnet-app .global p{color:#C3CCDB;max-width:480px;margin:0 0 24px}
+.sunnet-app .vision-btn{background:var(--orange);color:var(--navy)}
+.sunnet-app .feats{display:grid;gap:10px}.sunnet-app .feat{display:flex;gap:14px;align-items:center;padding:16px 18px;border:1px solid #38E1FF2e;border-radius:18px;background:#ffffff0a;backdrop-filter:blur(8px)}
+.sunnet-app .feat i{font-style:normal;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--orange);color:var(--navy);font-size:20px;flex-shrink:0;box-shadow:0 0 22px #F9A00877}
+.sunnet-app .feat b{display:block;font:800 15px "Space Grotesk"}.sunnet-app .feat span{font-size:13px;color:#C3CCDB}
+.sunnet-app .cta{text-align:center;padding:84px 0}.sunnet-app .cta h2{font-size:clamp(34px,5.5vw,68px);max-width:760px;margin:14px auto 24px}
+.sunnet-app .cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.sunnet-app .wallet-access{margin-top:18px;background:transparent;border:0;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer}
+.sunnet-app .footer{background:#030816;color:#fff;padding:44px 0 22px;border-top:1px solid #38E1FF22}
+.sunnet-app .f-top{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.sunnet-app .f-brand img{width:40px;height:40px;border-radius:11px;object-fit:contain}.sunnet-app .f-brand b{font:800 22px "Space Grotesk"}
+.sunnet-app .f-tag{font-size:11px;letter-spacing:.16em;font-weight:800;color:#C2CAD7;margin:12px 0 0}
+.sunnet-app .f-links{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start}.sunnet-app .f-links a,.sunnet-app .f-links button{font-size:14px;font-weight:600;color:#C5CEDC;background:none;border:0;cursor:pointer}.sunnet-app .f-links a:hover,.sunnet-app .f-links button:hover{color:var(--orange)}
+.sunnet-app .f-bot{border-top:1px solid #ffffff20;margin-top:30px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#9DA9BB}
+.sunnet-app .f-bot a{color:var(--orange);font-weight:700}
+.sunnet-app .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}.sunnet-app .reveal.in{opacity:1;transform:none}
+@media(max-width:940px){.sunnet-app .hero-grid,.sunnet-app .global{grid-template-columns:1fr}.sunnet-app .steps{grid-template-columns:1fr}.sunnet-app .cats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+ .sunnet-app .wrap{width:calc(100% - 32px)}
+ .sunnet-app .nav{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;flex-direction:column;gap:0;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:10px 20px}
+ .sunnet-app .nav.open{display:flex}.sunnet-app .nav a{padding:13px 0;border-bottom:1px solid var(--line)}.sunnet-app .nav a:last-child{border:0}
+ .sunnet-app .site-header .wrap{position:relative}.sunnet-app .menu{display:inline-block}.sunnet-app .login{display:none}.sunnet-app .btn.start{padding:0 16px;min-height:40px}
+ .sunnet-app .hero{padding-top:30px}.sunnet-app .hero-grid{gap:12px}.sunnet-app .search .btn{padding:0 16px}
+ .sunnet-app .bento{grid-template-rows:180px 130px 120px}.sunnet-app .section{padding:60px 0}
+ .sunnet-app .cat{min-height:170px;padding:16px}.sunnet-app .cat .art{width:88px;height:88px;right:10px;top:10px}.sunnet-app .cat.big .art{width:110px;height:110px}.sunnet-app .cat b{font-size:15px}.sunnet-app .cat:after{left:16px}
+ .sunnet-app .f-bot{display:block}.sunnet-app .f-bot span{display:block;margin:5px 0}
+}
+@media(prefers-reduced-motion:reduce){.sunnet-app *{animation:none!important}.sunnet-app .reveal{opacity:1;transform:none}}
+/* Existing wallet and ad panels remain available from the redesigned interface */
+.sunnet-app .wallet-backdrop{position:fixed;inset:0;z-index:100;display:flex;justify-content:flex-end;background:rgba(4,10,24,.78);backdrop-filter:blur(10px)}
+.sunnet-app .wallet-panel{width:min(560px,100%);height:100%;overflow:auto;background:linear-gradient(160deg,#ffffff0a,#ffffff02),#0B1530;color:var(--ink);padding:25px;border-left:1px solid #38E1FF33;box-shadow:-15px 0 60px #0008}
+.sunnet-app .wallet-panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.sunnet-app .wallet-panel-head h2{font:700 27px "Space Grotesk";margin-top:4px}
+.sunnet-app .wallet-kicker{font:700 10px "JetBrains Mono";letter-spacing:.14em;color:var(--cyan)}.sunnet-app .wallet-close{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink)}
+.sunnet-app .wallet-balance-card{padding:23px;border-radius:22px;background:radial-gradient(circle at 92% 0%,#38E1FF26,transparent 50%),linear-gradient(160deg,#0f2250,#060e26);color:#fff;border:1px solid #38E1FF33}
+.sunnet-app .wallet-balance-card strong{font:700 34px "Space Grotesk";color:var(--orange)}
+.sunnet-app .wallet-message,.sunnet-app .wallet-notice{padding:12px;margin:14px 0;border-radius:14px;background:#F9A00818;border:1px solid #F9A00833;color:#F7C56C;font-size:12px}
+.sunnet-app .wallet-actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}.sunnet-app .wallet-action-card{padding:15px;border:1px solid #38E1FF2e;border-radius:18px;background:linear-gradient(160deg,#ffffff0e,#ffffff02),var(--card);display:flex;flex-direction:column;gap:9px}
+.sunnet-app .wallet-action-card input,.sunnet-app .wallet-admin-request input,.sunnet-app .wallet-login-form input,.sunnet-app .advertise-panel .wallet-login-form textarea,.sunnet-app .advertise-panel .wallet-login-form select,.sunnet-app .advertise-panel .wallet-login-form input{width:100%;min-width:0;padding:10px;border:1px solid var(--line);border-radius:12px;background:#040A18;color:var(--ink);font:500 13px "DM Sans"}
+.sunnet-app .wallet-action-card button,.sunnet-app .wallet-admin-buttons button,.sunnet-app .wallet-login-form button{padding:11px;border:0;border-radius:999px;background:var(--orange);color:var(--navy);font-size:11px;font-weight:800}
+.sunnet-app .wallet-history{margin-top:24px}.sunnet-app .wallet-empty{padding:18px;background:var(--soft);border-radius:11px;color:var(--muted);font-size:12px}
+.sunnet-app .wallet-transaction{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.sunnet-app .wallet-admin-request{padding:14px;margin-bottom:10px;border:1px solid #38E1FF2e;border-radius:12px}.sunnet-app .wallet-admin-buttons{display:flex;gap:8px}
+.sunnet-app .wallet-panel-foot{display:flex;gap:7px;margin-top:25px;padding-top:15px;border-top:1px solid #38E1FF22;color:var(--muted);font-size:10px}
+.sunnet-app .wallet-login-form{display:flex;flex-direction:column;gap:10px;margin-top:18px}.sunnet-app .wallet-login-form label{font-size:11px;font-weight:700;color:var(--muted)}
+.sunnet-app .advertise-panel .wallet-login-form textarea,.sunnet-app .advertise-panel .wallet-login-form select{resize:vertical;min-height:44px}.sunnet-app .ad-total{display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line)}
+@media(max-width:700px){.sunnet-app .wallet-panel{padding:20px 16px}.sunnet-app .wallet-actions-grid{grid-template-columns:1fr}}
