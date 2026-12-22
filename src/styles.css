@@ -1079,3 +1079,13 @@ button {
  .wallet-panel{padding:20px 16px}
 }
 @media(prefers-reduced-motion:reduce){.hero h1 span{animation:none}}
+
+/* Exact reference light/dark mode color switching */
+.app.dark{--bg:#040A18;--card:#0B1530;--ink:#EAF1FF;--muted:#9FB0CC;--line:#1B2B50;--soft:#101D3D;--grid:#ffffff0a;--dark:var(--ink);--surface:var(--card);--border:var(--line);background:var(--bg);color:var(--ink)}
+.app:not(.dark){--bg:#FAF7F2;--card:#fff;--ink:#0B1B3B;--muted:#5F6B80;--line:#E9E2D6;--soft:#F1ECE2;--grid:#0b1b3b0b;--dark:var(--ink);--surface:var(--card);--border:var(--line);background:var(--bg);color:var(--ink)}
+.app:not(.dark):before{background:radial-gradient(55% 45% at 85% 0%,#F9A00818,transparent 60%),radial-gradient(45% 45% at 0% 35%,#38E1FF10,transparent 60%),linear-gradient(var(--grid) 1px,transparent 1px) 0 0/46px 46px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/46px 46px}
+.app:not(.dark) .topbar,.app:not(.dark) .visual-card,.app:not(.dark) .category-card,.app:not(.dark) .marketplace-empty,.app:not(.dark) .wallet-panel{background:color-mix(in srgb,var(--card) 88%,transparent);color:var(--ink)}
+.app:not(.dark) .wallet-panel{background:var(--card)}
+.app:not(.dark) .wallet-action-card{background:var(--card)}
+.app:not(.dark) .wallet-action-card input,.app:not(.dark) .wallet-admin-request input,.app:not(.dark) .wallet-login-form input,.app:not(.dark) .advertise-panel .wallet-login-form textarea,.app:not(.dark) .advertise-panel .wallet-login-form select,.app:not(.dark) .advertise-panel .wallet-login-form input{background:#fff;color:var(--ink)}
+.app:not(.dark) .wallet-message,.app:not(.dark) .wallet-notice{color:#8c4816;background:#fff3e9;border-color:#F9A00833}
