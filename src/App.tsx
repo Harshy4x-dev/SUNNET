@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import WalletPanel from "./components/WalletPanel";
 import AdvertisePanel from "./components/AdvertisePanel";
 
@@ -60,7 +60,7 @@ export default function App() {
     <article className="step"><div className="n">03</div><h3>Advertise</h3><p>Promote your listings so more potential customers find your offer.</p><a href="/auth.html" onClick={e=>{e.preventDefault();setAdvertiseOpen(true)}}>Explore advertising ↗</a></article>
    </div></div></section>
    <section className="section explore-section" id="explore"><div className="wrap"><div className="head"><div><span className="eyebrow">Explore the marketplace</span><h2>Good finds live here.</h2></div><p>From everyday essentials to the things you’ve been searching for.</p></div><div className="cats">
-    {categories.map((c,i)=><a key={c.name} className={"cat "+(i===0?"big":"")} href={"/marketplace.html?category="+encodeURIComponent(c.name)} style={{"--a":c.accent} as React.CSSProperties}><span className="ph"/><svg className="art" viewBox="0 0 96 96" aria-hidden="true">{c.art}</svg><div><b>{c.name}</b><small>{c.sub}</small></div></a>)}
+    {categories.map((c,i)=><a key={c.name} className={"cat "+(i===0?"big":"")} href={"/marketplace.html?category="+encodeURIComponent(c.name)} style={{"--a":c.accent} as CSSProperties}><span className="ph"/><svg className="art" viewBox="0 0 96 96" aria-hidden="true">{c.art}</svg><div><b>{c.name}</b><small>{c.sub}</small></div></a>)}
    </div></div></section>
    <section className="section story-section" id="our-story"><div className="wrap"><div className="global"><div><span className="eyebrow" style={{color:"#F7C56C"}}>Our vision</span><h2>Rooted in connection.<br/>Made for everywhere.</h2><p>SUNNET brings a global outlook to a simple idea: opportunity grows when people can find each other. We’re building a marketplace where local ambition can reach further.</p><a className="btn vision-btn" href="/marketplace.html">Discover SUNNET ↗</a></div><div className="feats"><div className="feat"><i>◎</i><div><b>Global by design</b><span>Buy and sell beyond your own city.</span></div></div><div className="feat"><i>★</i><div><b>Local first</b><span>Start close to home. Grow without limits.</span></div></div><div className="feat"><i>⚑</i><div><b>Open to everyone</b><span>Shoppers, sellers and growing businesses.</span></div></div></div></div></div></section>
    <section className="cta" id="business"><div className="wrap"><span className="eyebrow">For sellers and businesses</span><h2>Your next customer could be one click away.</h2><div className="cta-row"><a className="btn btn-dark" href="/auth.html">Create your account ↗</a><a className="btn btn-line" href="/marketplace.html">Browse first</a></div><button className="wallet-access" onClick={()=>setWalletOpen(true)}>Open SUNNET wallet</button></div></section>
