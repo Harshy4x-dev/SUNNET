@@ -56,6 +56,12 @@ export default function App() {
   const [advertiseOpen, setAdvertiseOpen] = useState(false);
 
   useEffect(() => {
+    const theme = darkMode ? "dark" : "light";
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("sunnet-theme", theme); } catch {}
+  }, [darkMode]);
+
+  useEffect(() => {
     if (new URLSearchParams(window.location.search).get("wallet") === "1") setWalletOpen(true);
   }, []);
 
